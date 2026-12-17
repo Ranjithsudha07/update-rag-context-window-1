@@ -1,0 +1,13 @@
+{
+  "name": "arivu-ai-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A source-aware AI chat workspace with image search and GitHub repository inspection.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8f6">
+    <meta name="description" content="Arivu — an AI workspace for answers, sources, images, and GitHub repositories.">
+    <title>Arivu — AI workspace</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <a class="brand" href="/" aria-label="Arivu home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 28 10v12L16 28.5 4 22V10L16 3.5Z" stroke="currentColor" stroke-width="1.7"/><path d="m10.5 19 5.5-11 5.5 11M12.4 15.5h7.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>arivu<span class="brand-period">.</span></span>
+          </a>
+          <button class="icon-button mobile-close" id="closeSidebar" aria-label="Close menu">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <button class="new-chat-button" id="newChat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New conversation</span>
+          <span class="shortcut">Ctrl K</span>
+        </button>
+
+        <div class="history-heading">YOUR SPACE</div>
+        <div class="conversation-list" id="conversationList"></div>
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-note">
+          <span class="note-sparkle">✳</span>
+          <p>Curiosity, meet clarity.</p>
+          <span>Answers, sources, images and code in one place.</span>
+        </div>
+        <button class="profile-button" id="openSettings">
+          <span class="avatar">A</span>
+          <span class="profile-copy"><strong id="profileProvider">Free tier</strong><small>Tap to change AI provider</small></span>
+          <svg class="profile-settings" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a7.8 7.8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a7.8 7.8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a7.8 7.8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a7.8 7.8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z"/></svg>
+        </button>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button menu-button" id="openSidebar" aria-label="Open menu">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <span class="workspace-label">Personal workspace</span>
+            <span class="topbar-divider">/</span>
+            <span class="topbar-context" id="topbarContext">New conversation</span>
+          </div>
+          <div class="topbar-right">
+            <span class="connection-status"><span class="status-dot" id="statusDot"></span><span id="connectionLabel">Free tier ready</span></span>
+            <button class="settings-button" id="topSettings">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a7.8 7.8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a7.8 7.8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a7.8 7.8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a7.8 7.8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z"/></svg>
+              <span>Settings</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="conversation-view" id="conversationView" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="welcome-eyebrow"><span class="eyebrow-line"></span> YOUR THINKING PARTNER <span class="eyebrow-line"></span></div>
+            <h1>A little more <em>curiosity.</em><br>A lot more clarity.</h1>
+            <p class="welcome-description">Ask anything. Get grounded answers with sources, see images inline, and explore GitHub repositories without leaving the chat.</p>
+            <div class="prompt-grid">
+              <button class="prompt-card" data-prompt="Explain quantum computing in simple terms.">
+                <span class="prompt-icon lavender"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-35 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(35 12 12)"/></svg></span>
+                <span><strong>Make the complex simple</strong><small>Explain it with sources</small></span>
+                <svg class="prompt-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+              <button class="prompt-card" data-prompt="Show me beautiful images of the northern lights.">
+                <span class="prompt-icon peach"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span>
+                <span><strong>Bring an idea to life</strong><small>See images right in the chat</small></span>
+                <svg class="prompt-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+              <button class="prompt-card" data-prompt="What are the most important things happening in climate science right now?">
+                <span class="prompt-icon mint"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.4 7-11V5l-7-3-7 3v5c0 6.6 7 11 7 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <span><strong>Get grounded in what's new</strong><small>3–4 sources with every answer</small></span>
+                <svg class="prompt-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+              <button class="prompt-card" data-prompt="Open this GitHub repository and explain how it works: https://github.com/microsoft/TypeScript">
+                <span class="prompt-icon blue"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5 1.2 15 3a13.2 13.2 0 0 0-6 0C6.5 1.2 5.3 1.5 5.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 9 18v4"/></svg></span>
+                <span><strong>Understand a codebase</strong><small>Read a GitHub repo &amp; its files</small></span>
+                <svg class="prompt-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+            </div>
+            <div class="welcome-footnote"><span>✦</span> Works right away on the free tier — add your own OpenAI or Claude key any time.</div>
+          </div>
+          <div class="messages" id="messages" hidden></div>
+          <div class="typing-indicator" id="typingIndicator" hidden>
+            <span class="assistant-avatar">a<span>.</span></span>
+            <span class="typing-copy" id="typingCopy">Thinking it through</span><span class="typing-dots"><i></i><i></i><i></i></span>
+          </div>
+        </section>
+
+        <footer class="composer-area">
+          <div class="composer-wrap">
+            <form class="composer" id="composerForm">
+              <textarea id="promptInput" rows="1" placeholder="Ask anything, paste a GitHub repo link, or say “generate an image of…”" aria-label="Your message"></textarea>
+              <div class="composer-toolbar">
+                <div class="composer-tools">
+                  <button type="button" class="tool-button" id="imageMode" aria-pressed="false" title="Make the next message about an image">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+                    <span>Images</span>
+                  </button>
+                  <span class="tool-divider"></span>
+                  <span class="source-hint"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></svg> Sources included</span>
+                </div>
+                <button class="send-button" id="sendButton" type="submit" aria-label="Send message" disabled>
+                  <svg viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+                </button>
+              </div>
+            </form>
+            <div class="composer-disclaimer">AI can make mistakes. Important facts are linked to their sources — check them when it matters.</div>
+          </div>
+        </footer>
+      </main>
+    </div>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <!-- Settings -->
+    <div class="modal-backdrop" id="settingsModal" hidden>
+      <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <button class="icon-button modal-close" id="closeSettings" aria-label="Close settings">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <div class="modal-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 28 10v12L16 28.5 4 22V10L16 3.5Z" stroke="currentColor" stroke-width="1.7"/><path d="m10.5 19 5.5-11 5.5 11M12.4 15.5h7.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2 id="settingsTitle">Choose your AI</h2>
+        <p class="modal-intro">Start instantly on the free tier, or connect your own OpenAI or Anthropic account for faster, unlimited answers.</p>
+        <label class="field-label" for="providerSelect">AI PROVIDER</label>
+        <div class="select-wrap">
+          <select id="providerSelect">
+            <option value="free">Free tier · no key needed</option>
+            <option value="openai">OpenAI · GPT</option>
+            <option value="anthropic">Anthropic · Claude</option>
+          </select>
+          <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+        </div>
+        <div class="free-note" id="freeNote">
+          <strong>Free tier</strong>
+          <span>Uses a free public AI service. It allows about one reply every 45 seconds; if it is busy, wait a moment or add your own API key below.</span>
+        </div>
+        <div id="keyGroup">
+          <label class="field-label key-label" for="apiKeyInput">API KEY</label>
+          <div class="key-field">
+            <input id="apiKeyInput" type="password" placeholder="Paste your API key" autocomplete="off" spellcheck="false">
+            <button type="button" id="toggleKey" aria-label="Show API key">Show</button>
+          </div>
+          <p class="key-help" id="keyHelp"></p>
+        </div>
+        <div class="privacy-note"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><span>Your API key stays in this browser tab only and is sent only to your chosen provider. It is never saved by the Arivu server.</span></div>
+        <div class="modal-actions">
+          <button class="text-button" id="clearKey">Clear key</button>
+          <button class="primary-button" id="saveSettings">Save &amp; continue <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="modal-error" id="settingsError" role="alert" hidden></div>
+      </section>
+    </div>
+
+    <!-- Image lightbox -->
+    <div class="modal-backdrop lightbox-backdrop" id="lightbox" hidden>
+      <figure class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+        <button class="icon-button lightbox-close" id="closeLightbox" aria-label="Close image preview">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <img id="lightboxImage" alt="">
+        <figcaption class="lightbox-caption">
+          <strong id="lightboxTitle"></strong>
+          <span id="lightboxCredit"></span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Repository file viewer -->
+    <div class="modal-backdrop" id="fileModal" hidden>
+      <section class="file-modal" role="dialog" aria-modal="true" aria-labelledby="fileTitle">
+        <header class="file-modal-head">
+          <div class="file-modal-title">
+            <div class="file-label">FILE FROM REPOSITORY</div>
+            <h3 id="fileTitle">file</h3>
+            <p class="file-meta" id="fileMeta"></p>
+          </div>
+          <div class="file-head-actions">
+            <a class="file-open-link" id="fileOpenLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open on GitHub ↗</a>
+            <button class="icon-button modal-close static" id="closeFileModal" aria-label="Close file viewer">
+              <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="file-loading" id="fileLoading" hidden>Loading file…</div>
+        <div class="file-error" id="fileError" role="alert" hidden></div>
+        <pre class="file-content" id="fileContent" tabindex="0" hidden><code id="fileCode"></code></pre>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
